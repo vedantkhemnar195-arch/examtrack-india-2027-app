@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://examtrack-india-2027.vercel.app/sitemap.xml
