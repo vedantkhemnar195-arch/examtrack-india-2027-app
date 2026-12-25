@@ -2,7 +2,7 @@ import React from 'react';
 import { Bookmark, Calendar, ExternalLink, Heart, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Exam } from '../types/exam';
 import { useApp } from '../context/AppContext';
-import { computeExamStatus, formatDateIN } from '../utils/istDate';
+import { computeExamStatus, formatDateIN, getOverallVerificationStatus } from '../utils/istDate';
 import { ConfidenceBadge, StatusBadge } from './StatusBadge';
 import { CountdownBadge } from './CountdownBadge';
 
@@ -19,6 +19,7 @@ export const ExamCard: React.FC<{ exam: Exam }> = ({ exam }) => {
         <div className="flex items-start justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <StatusBadge status={status} />
+            <ConfidenceBadge confidence={getOverallVerificationStatus(exam)} variant="full" />
             <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {exam.category}
             </span>

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Bookmark, CheckCircle2, Eye, EyeOff, Heart, Lock, Star, Trash2, User } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { computeExamStatus, formatDateIN } from '../utils/istDate';
-import { StatusBadge } from '../components/StatusBadge';
+import { computeExamStatus, formatDateIN, getOverallVerificationStatus } from '../utils/istDate';
+import { ConfidenceBadge, StatusBadge } from '../components/StatusBadge';
 import { CountdownBadge } from '../components/CountdownBadge';
 
 type MyTab = 'all' | 'shortlisted' | 'favourites' | 'completed';
@@ -158,6 +158,7 @@ export const MyExamsPage: React.FC = () => {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={status} />
+                      <ConfidenceBadge confidence={getOverallVerificationStatus(exam)} variant="full" />
                       {rec.favourite && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600">
                           <Heart className="w-3 h-3 fill-current" /> Favourite

@@ -282,9 +282,10 @@ export const CalendarPage: React.FC = () => {
                           key={`${cell.iso}-${ev.id}`}
                           type="button"
                           onClick={() => navigate('detail', { examId: ev.examId })}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold border block ${EVENT_COLORS[ev.type]}`}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold border flex flex-wrap items-center justify-between gap-1.5 ${EVENT_COLORS[ev.type]}`}
                         >
-                          {ev.label}
+                          <span>{ev.label}</span>
+                          <ConfidenceBadge confidence={ev.confidence} variant="compact" />
                         </button>
                       ))}
                     </div>
@@ -323,17 +324,33 @@ export const CalendarPage: React.FC = () => {
                         {cell.day}
                       </div>
                       <div className="space-y-1">
-                        {dayEvents.map((ev) => (
-                          <button
-                            key={ev.id}
-                            type="button"
-                            onClick={() => navigate('detail', { examId: ev.examId })}
-                            className={`w-full text-left px-1.5 py-0.5 rounded-md text-[10px] font-semibold border truncate block hover:opacity-80 ${EVENT_COLORS[ev.type]}`}
-                            title={`${ev.label} (${ev.confidence})`}
-                          >
-                            {ev.label}
-                          </button>
-                        ))}
+                        {dayEvents.map((ev) => {
+                          const dotColor =
+                            ev.confidence === 'CONFIRMED'
+                              ? 'bg-emerald-500'
+                              : ev.confidence === 'TENTATIVE'
+                              ? 'bg-amber-500'
+                              : 'bg-slate-400';
+                          const statusText =
+                            ev.confidence === 'CONFIRMED'
+                              ? 'Confirmed by official notification'
+                              : ev.confidence === 'TENTATIVE'
+                              ? 'Tentative — awaiting official notification'
+                              : 'Not announced';
+                          return (
+                            <button
+                              key={ev.id}
+                              type="button"
+                              onClick={() => navigate('detail', { examId: ev.examId })}
+                              className={`w-full text-left px-1.5 py-0.5 rounded-md text-[10px] font-semibold border flex items-center gap-1 hover:opacity-80 ${EVENT_COLORS[ev.type]}`}
+                              title={`${ev.label} — ${statusText}`}
+                              aria-label={`${ev.label} — ${statusText}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}`} />
+                              <span className="truncate">{ev.label}</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </>
                   )}
@@ -388,9 +405,10 @@ export const CalendarPage: React.FC = () => {
                           key={ev.id}
                           type="button"
                           onClick={() => navigate('detail', { examId: ev.examId })}
-                          className={`w-full text-left p-2 rounded-xl text-[11px] font-semibold border block ${EVENT_COLORS[ev.type]}`}
+                          className={`w-full text-left p-2 rounded-xl text-[11px] font-semibold border flex flex-col gap-1 ${EVENT_COLORS[ev.type]}`}
                         >
-                          {ev.label}
+                          <span>{ev.label}</span>
+                          <ConfidenceBadge confidence={ev.confidence} variant="compact" />
                         </button>
                       ))}
                     </div>
@@ -418,11 +436,11 @@ export const CalendarPage: React.FC = () => {
                 className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-blue-400 cursor-pointer flex items-center justify-between gap-3"
               >
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${EVENT_COLORS[ev.type]}`}>
                       {EVENT_LABELS[ev.type]}
                     </span>
-                    <ConfidenceBadge confidence={ev.confidence} />
+                    <ConfidenceBadge confidence={ev.confidence} variant="full" />
                   </div>
                   <div className="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">
                     {ev.examFullName}

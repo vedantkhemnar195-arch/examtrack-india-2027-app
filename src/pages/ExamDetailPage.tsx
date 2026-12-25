@@ -14,7 +14,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { computeExamStatus, formatClosingTime, formatDateIN } from '../utils/istDate';
+import { computeExamStatus, formatClosingTime, formatDateIN, getOverallVerificationStatus } from '../utils/istDate';
 import { ConfidenceBadge, StatusBadge } from '../components/StatusBadge';
 import { CountdownBadge } from '../components/CountdownBadge';
 
@@ -54,6 +54,7 @@ export const ExamDetailPage: React.FC = () => {
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={status} />
+              <ConfidenceBadge confidence={getOverallVerificationStatus(exam)} variant="full" />
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                 {exam.category}
               </span>
@@ -180,23 +181,35 @@ export const ExamDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Opening Date</div>
-                <div className="font-semibold mt-0.5">{formatDateIN(exam.applicationOpen)}</div>
+                <div className="font-semibold mt-0.5 flex flex-wrap items-center gap-2">
+                  <span>{formatDateIN(exam.applicationOpen)}</span>
+                  <ConfidenceBadge confidence={exam.applicationOpen.confidence} variant="full" />
+                </div>
                 <div className="text-[11px] text-slate-400">Source: {exam.applicationOpen.source}</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Last Date & Exact Closing Time</div>
-                <div className="font-semibold mt-0.5">{formatDateIN(exam.applicationClose)}</div>
+                <div className="font-semibold mt-0.5 flex flex-wrap items-center gap-2">
+                  <span>{formatDateIN(exam.applicationClose)}</span>
+                  <ConfidenceBadge confidence={exam.applicationClose.confidence} variant="full" />
+                </div>
                 <div className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">
                   {formatClosingTime(exam.applicationClose)}
                 </div>
               </div>
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Late Fee Deadline</div>
-                <div className="font-semibold mt-0.5">{formatDateIN(exam.lateFeeDeadline)}</div>
+                <div className="font-semibold mt-0.5 flex flex-wrap items-center gap-2">
+                  <span>{formatDateIN(exam.lateFeeDeadline)}</span>
+                  <ConfidenceBadge confidence={exam.lateFeeDeadline.confidence} />
+                </div>
               </div>
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Correction Window</div>
-                <div className="font-semibold mt-0.5">{formatDateIN(exam.correctionWindow)}</div>
+                <div className="font-semibold mt-0.5 flex flex-wrap items-center gap-2">
+                  <span>{formatDateIN(exam.correctionWindow)}</span>
+                  <ConfidenceBadge confidence={exam.correctionWindow.confidence} />
+                </div>
               </div>
               <div className="sm:col-span-2">
                 <div className="text-xs text-slate-500 dark:text-slate-400">Application Fee</div>
@@ -329,6 +342,13 @@ export const ExamDetailPage: React.FC = () => {
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Available Courses</div>
                 <div className="font-medium mt-0.5">{exam.availableCourses.join(', ')}</div>
+              </div>
+              <div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">Counselling Schedule</div>
+                <div className="font-medium mt-0.5 flex flex-wrap items-center gap-2">
+                  <span>{formatDateIN(exam.counsellingDate)}</span>
+                  <ConfidenceBadge confidence={exam.counsellingDate.confidence} variant="full" />
+                </div>
               </div>
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">Counselling Process & Seat Allocation</div>

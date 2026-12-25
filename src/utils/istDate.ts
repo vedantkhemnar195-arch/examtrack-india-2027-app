@@ -1,6 +1,27 @@
-import { DateInfo, Exam, ExamStatus } from '../types/exam';
+import { DateConfidence, DateInfo, Exam, ExamStatus } from '../types/exam';
 
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+/**
+ * Derives the overall exam verification status from its existing DateInfo confidence fields
+ * without creating a duplicate status system.
+ */
+export function getOverallVerificationStatus(exam: Exam): Exclude<DateConfidence, 'UNVERIFIED'> {
+  const primaryDates = exam.isCounselling
+    ? [exam.counsellingDate, exam.applicationOpen, exam.applicationClose]
+    : [exam.applicationOpen, exam.applicationClose, exam.examDate];
+
+  if (primaryDates.some((df) => df.confidence === 'CONFIRMED')) {
+    return 'CONFIRMED';
+  }
+
+  const allDates = [...primaryDates, exam.admitCardDate, exam.counsellingDate];
+  if (allDates.some((df) => df.confidence === 'TENTATIVE')) {
+    return 'TENTATIVE';
+  }
+
+  return 'NOT ANNOUNCED';
+}
 
 /** Returns current Date shifted so UTC methods read IST wall-clock components. */
 export function getNowISTParts(now: Date = new Date()) {

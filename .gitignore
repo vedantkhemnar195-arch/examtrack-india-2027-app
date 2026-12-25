@@ -1,0 +1,7 @@
+node_modules/
+dist/
+audit-report.json
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

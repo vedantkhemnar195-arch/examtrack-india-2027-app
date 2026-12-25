@@ -1,4 +1,5 @@
 import React from 'react';
+import { CheckCircle2, Clock, MinusCircle } from 'lucide-react';
 import { DateConfidence, ExamStatus } from '../types/exam';
 
 const STATUS_STYLES: Record<ExamStatus, string> = {
@@ -33,17 +34,58 @@ export const StatusBadge: React.FC<{ status: ExamStatus; className?: string }> =
   </span>
 );
 
-const CONFIDENCE_STYLES: Record<DateConfidence, string> = {
-  CONFIRMED: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  TENTATIVE: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30',
-  'NOT ANNOUNCED': 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/30',
-  UNVERIFIED: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30',
+const CONFIDENCE_META: Record<
+  DateConfidence,
+  { style: string; fullLabel: string; shortLabel: string; icon: React.ReactNode }
+> = {
+  CONFIRMED: {
+    style:
+      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    fullLabel: 'Confirmed by official notification',
+    shortLabel: 'CONFIRMED',
+    icon: <CheckCircle2 className="w-3 h-3 shrink-0" />,
+  },
+  TENTATIVE: {
+    style:
+      'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+    fullLabel: 'Tentative — awaiting official notification',
+    shortLabel: 'TENTATIVE',
+    icon: <Clock className="w-3 h-3 shrink-0" />,
+  },
+  'NOT ANNOUNCED': {
+    style:
+      'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    fullLabel: 'Not announced',
+    shortLabel: 'NOT ANNOUNCED',
+    icon: <MinusCircle className="w-3 h-3 shrink-0" />,
+  },
+  UNVERIFIED: {
+    style:
+      'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    fullLabel: 'Not announced',
+    shortLabel: 'NOT ANNOUNCED',
+    icon: <MinusCircle className="w-3 h-3 shrink-0" />,
+  },
 };
 
-export const ConfidenceBadge: React.FC<{ confidence: DateConfidence }> = ({ confidence }) => (
-  <span
-    className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${CONFIDENCE_STYLES[confidence]}`}
-  >
-    {confidence}
-  </span>
-);
+export const ConfidenceBadge: React.FC<{
+  confidence: DateConfidence;
+  variant?: 'compact' | 'full';
+  className?: string;
+}> = ({ confidence, variant = 'compact', className = '' }) => {
+  const meta = CONFIDENCE_META[confidence] ?? CONFIDENCE_META['NOT ANNOUNCED'];
+  return (
+    <span
+      title={meta.fullLabel}
+      aria-label={meta.fullLabel}
+      className={`inline-flex items-center gap-1 rounded-md border font-semibold ${
+        variant === 'full'
+          ? 'px-2 py-0.5 text-[11px]'
+          : 'px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold'
+      } ${meta.style} ${className}`}
+    >
+      {meta.icon}
+      <span>{variant === 'full' ? meta.fullLabel : meta.shortLabel}</span>
+    </span>
+  );
+};

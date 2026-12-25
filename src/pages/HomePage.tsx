@@ -20,7 +20,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { computeExamStatus, formatDateIN, getISTCalendarDayDiff, getNowISTParts } from '../utils/istDate';
+import { computeExamStatus, formatDateIN, getISTCalendarDayDiff, getNowISTParts, getOverallVerificationStatus } from '../utils/istDate';
 import { StatusBadge, ConfidenceBadge } from '../components/StatusBadge';
 import { CountdownBadge } from '../components/CountdownBadge';
 
@@ -348,6 +348,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={status} />
+                      <ConfidenceBadge confidence={getOverallVerificationStatus(exam)} variant="full" />
                       <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                         {exam.category}
                       </span>
@@ -413,7 +414,7 @@ export const HomePage: React.FC = () => {
                       {exam.shortName}
                     </span>
                     <StatusBadge status={status} />
-                    <ConfidenceBadge confidence={exam.examDate.confidence} />
+                    <ConfidenceBadge confidence={getOverallVerificationStatus(exam)} variant="full" />
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">{exam.fullName}</p>
                 </div>
